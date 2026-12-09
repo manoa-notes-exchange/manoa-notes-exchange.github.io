@@ -10,6 +10,7 @@
 - [Project Management](#project-management)
 - [User Guide](#user-guide)
 - [Developer Guide](#developer-guide)
+- [Community Feedback](#community-feedback)
 - [Team](#team)
 - [Team Contract](#team-contract)
 
@@ -176,6 +177,16 @@ npm run playwright
 ```
 
 [docs/BUILD-A-PAGE.md](https://github.com/manoa-notes-exchange/manoa-notes-exchange/blob/main/docs/BUILD-A-PAGE.md) walks through adding a page, and [docs/DATABASE.md](https://github.com/manoa-notes-exchange/manoa-notes-exchange/blob/main/docs/DATABASE.md) explains the tables and how to change them. A change that adds a migration is applied to the live database on Neon before it's merged.
+
+## Community Feedback
+
+Our current project has been voluntarily tested by multiple users outside of ICS 314. They provided feedback that may help us improve the customer experience. Here is a summary of the feedback they shared:
+
+- **Landing page:** Improve functionality to the course search bar. The department search should also recognize partial department names (i.e., ENG) and suggest matching departments or course numbers to help users find courses faster.
+- **Navigation:** Fix the navbar dropdown so it remains visible above page content when the navbar is compressed (this bug was spotted on My Home and Upload tab)
+- **Uploading:** Clarify that shared links must lead to publicly accessible materials. Emphasize this requirement near the link field (highlight in red). Additionally, provide the warning when the description limit is reached once user types over the threshold.
+- **Search Courses:** Use “All Departments” as the default filter when the user gets to this page, and sort departments alphabetically. Within each department, sort courses by course number. Add a rating filter for results (1-5 stars).
+- **Admin:** Allow admins to remove instructors or revoke instructor access, and support removal of any course. Fix course and semester tracking so it reports the correct number of materials. Add a delete confirmation dialog that warns admins before removing a course.
 
 ## Team
 
