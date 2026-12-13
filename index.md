@@ -205,12 +205,6 @@ Our current project has been voluntarily tested by multiple users outside of ICS
 - **Search Courses:** Use “All Departments” as the default filter when the user gets to this page, and sort departments alphabetically. Within each department, sort courses by course number. Add a rating filter for results (1-5 stars).
 - **Admin:** Allow admins to remove instructors or revoke instructor access, and support removal of any course. Fix course and semester tracking so it reports the correct number of materials. Add a delete confirmation dialog that warns admins before removing a course.
 
-**Where things stand on this feedback (December 12, 2026):**
-
-- **Done:** Search Courses opens on all departments, and courses can be sorted by course code or by rating (highest, lowest, most ratings).
-- **Done:** Admins can delete a course that has no materials and an instructor who teaches no semesters, each after a confirmation step, and the course list shows how many materials each course has.
-- **Not yet:** revoking instructor access, and a rating filter (sorting by rating is available). The other suggestions are on our list for future work.
-
 ## Team
 
 * Leihani ([leihanitaylortabanera](https://github.com/leihanitaylortabanera))
