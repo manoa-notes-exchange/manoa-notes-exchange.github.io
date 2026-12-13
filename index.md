@@ -18,12 +18,12 @@
 
 **The Problem:** Commercial study platforms lock peer-contributed material behind expensive paywalls and offer generic resources that do not match UH Mānoa course syllabi. As a result, UHM students waste valuable time hunting through scattered Discord channels, Google Drive links, and Lamaku course pages to find relevant study guides.
 
-**The Solution:** An open-access, UHM-focused web application where students can centralize, search, and share course and instructor specific study materials for free. By saving their enrolled classes, students receive a personalized home feed featuring newly uploaded notes, exam reviews, and top-rated resources tailored directly to their current semester schedule.
+**The Solution:** An open-access, UHM-focused web application where students can centralize, search, and share course and instructor specific study materials for free. By saving their enrolled classes, students get a personalized home page with the newest uploads in those courses, and they can rate courses and materials so the most helpful ones are easy to find.
 
 ## Beyond the Basics
 
 * Report system so users can flag inappropriate material.
-* Rating system for courses and instructors.
+* Rating system for courses and individual materials.
 * Tracking system for available courses and instructors in a given semester.
 
 ## Deployment
@@ -42,11 +42,11 @@ We track our work as GitHub issues on a project board for each milestone, using 
 
 ## User Guide
 
-This section walks through the pages of Manoa Notes Exchange as of the end of Milestone 2 (November 30, 2026). The screenshots are from the live site.
+This section walks through the pages of Manoa Notes Exchange as of the end of Milestone 3 (December 12, 2026). The screenshots are from the live site. The test accounts and test entries in them (such as john@foo.com and some of the instructor names) are ones the team added while checking each feature, and one email address is blurred.
 
 **How the pages were designed:** We had Claude, an AI assistant made by Anthropic, generate mockup pages first. We gave it our project plan, the required features, and one main constraint: every page had to be rebuildable with the tools we learned in ICS 314. The mockups were revised and reviewed, then shared with the whole team for feedback, and rebuilt in Next.js.
 
-**What's real so far:** Sign in, sign up and role-based access work against our PostgreSQL database. Anyone can search courses and open a course's page to see its shared materials, grouped by semester and instructor. Signed-in students can upload a link to a study material, save courses, and bookmark materials, and My Home shows what they saved. Admins can add semester offerings and instructors, and give an account instructor access. Instructors can mark materials in their own classes as outdated with a note. Rating materials, reporting materials, and a Profile page with real data are planned for Milestone 3.
+**What's real so far:** Sign in, sign up (limited to hawaii.edu addresses) and role-based access work against our PostgreSQL database. Anyone can search and sort courses, and open a course's page to see its shared materials, filtered by instructor, type and semester and sorted by rating. Signed-in students can upload a link to a study material, rate courses and materials, save courses, bookmark materials, and report a material to the admins. My Home shows what's new in their saved courses, and Profile shows their own uploads and ratings. Admins review reports, remove materials, add and rename courses and instructors, delete empty ones, add semester offerings, and approve instructor requests. Instructors can mark materials in their own classes as outdated with a note.
 
 **Checked against our class tools:** The pages are built with:
 
@@ -55,7 +55,7 @@ This section walks through the pages of Manoa Notes Exchange as of the end of Mi
 - **React Bootstrap Icons** for the icons and rating stars
 - **Next.js and React** for the pages and components
 - **TypeScript** with **ESLint** for the code and its style checks
-- **PostgreSQL and Prisma** for users, courses, instructors, semester offerings, materials, saved courses, and bookmarks
+- **PostgreSQL and Prisma** for users, courses, instructors, semester offerings, materials, saved courses, bookmarks, ratings and reports
 - **Auth.js** from the template for sign in, sign up, change password, logged-in pages and the admin page
 - **React Hook Form and Yup** for form validation
 - **Vercel** to deploy the app, and **Playwright** to test it
@@ -65,61 +65,71 @@ This section walks through the pages of Manoa Notes Exchange as of the end of Mi
 
 The landing page is what visitors see first. It explains what the site is for and has a course search box: typing a course code such as ICS 314 opens that course's page. Visitors can sign in or sign up from here, and signed-in users get a shortcut to My Home instead.
 
-![Landing page](doc/m2-landing.png)
+![Landing page](doc/m3-landing.png)
 
 ### Sign In
 
 Existing users sign in with their email address and password to upload study materials, save courses, and bookmark materials.
 
-![Sign In page](doc/m2-signin.png)
+![Sign In page](doc/m3-signin.png)
 
 ### Sign Up
 
-New UHM students create an account with their email and password to contribute notes, save enrolled courses, and bookmark study guides.
+New UHM students create an account with their hawaii.edu email and a password to contribute notes, save enrolled courses, and bookmark study guides. Other email addresses are refused, both in the form and again on the server, and an email that already has an account gets a message instead. Checking "I teach at UH" sends an instructor request to the admins; it doesn't give instructor access by itself.
 
-![Sign Up page](doc/m2-signup.png)
+![Sign Up page](doc/m3-signup.png)
 
 ### Search Courses
 
-Search Courses lets anyone look up a course by department, number, and semester, reading live offerings directly from the database. Signed-in students can save a course from here.
+Search Courses lets anyone look up a course by department, number, and semester, and sort the results by course code or by rating. Each course card shows its average rating and number of ratings. It opens on all departments. Signed-in students can save a course from here.
 
-![Search Courses page](doc/m2-search.png)
+![Search Courses page](doc/m3-search.png)
 
 ### Browse Course Material
 
-Each course has its own page listing its shared study materials, grouped by semester offering and instructor. Each material links out to where it's hosted (Google Drive, Google Docs or GitHub). Signed-in students can bookmark materials, and an instructor can mark a material in their own class as outdated, with a note every student sees. Rating, reporting and filtering materials are planned for Milestone 3.
+Each course has its own page listing its shared study materials. Students can filter them by instructor, type and semester, and sort them by rating. Each material shows its title, its semester and instructor, its average rating, and a link labeled by where it's hosted (Google Docs, Slides, Sheets, Drive or GitHub). Signed-in students can rate the course and each material from 1 to 5 stars, bookmark materials, and report a material with a reason, such as a copied exam or textbook pages. An instructor can mark a material in their own class as outdated, with a note every student sees.
 
-![Browse Course Material page](doc/m2-browse.png)
+![Browse Course Material page](doc/m3-browse.png)
 
 ### Upload Course Material
 
-Signed-in students share a link to their notes, study guides, practice problems or cheat sheets, tagged by course, semester and instructor. The menus only offer classes that exist, and links must be https and come from Google Drive, Google Docs or GitHub. Look-alike addresses are refused, and the server checks again before saving.
+Signed-in students share a link to their notes, study guides, practice problems or cheat sheets, tagged by course, semester and instructor. The menus only offer classes that exist, and links must be https and come from Google Drive, Google Docs or GitHub. Look-alike addresses are refused, and the server checks again before saving. If an instructor isn't listed yet for that course and semester, students can add them by name.
 
-![Upload Course Material page](doc/m2-upload.png)
+![Upload Course Material page](doc/m3-upload.png)
 
 ### User Home
 
-After signing in, students see what's new in the courses they saved, along with their saved courses and bookmarked study materials.
+After signing in, students see the five newest uploads in the courses they saved, along with their saved courses and bookmarked study materials.
 
-![User Home page](doc/m2-home.png)
+![User Home page](doc/m3-home.png)
 
 ### Profile
 
-Signed-in users have a Profile page showing their account email, with tabs for their uploads, saved items and ratings. The layout is in place; the tabs show sample data for now, and connecting them to each user's real data is planned for Milestone 3.
+Signed-in users have a Profile page showing their account email and role, with tabs for the materials they uploaded and the ratings they've given.
 
-![Profile page](doc/m2-profile.png)
+![Profile page](doc/m3-profile.png)
 
 ### Admin
 
-Admins add semester offerings (a course, an instructor and a semester), including new instructors, and can link a user's account to an instructor's name to give them instructor access. Only accounts with the admin role can open this page. Reviewing reported materials and adding new courses are planned for Milestone 3.
+Only accounts with the admin role can open this page. It has three tabs.
 
-![Admin page](doc/m2-admin.png)
+**Reports** lists open reports, newest first, with the material, its course, who reported it, the reason and the date. Keep closes the report and leaves the material up. Remove hides the material from every page; it isn't deleted, and nothing else is lost. Admins can also remove a material straight from its course page.
+
+![Admin Reports tab](doc/m3-admin-reports.png)
+
+**Courses and semesters** is where admins add a course and add a semester offering (a course, an instructor and a semester), including a new instructor. Courses and instructors can be renamed to fix a typo. A course with no materials, or an instructor who teaches no semesters, can be deleted, after a confirmation step.
+
+![Admin Courses and semesters tab](doc/m3-admin-courses.png)
+
+**Users** lists every account with its role. Instructor requests from sign-up show as Pending, and an admin can make the account an instructor by linking it to an instructor's name, or dismiss the request.
+
+![Admin Users tab](doc/m3-admin-users.png)
 
 ### Privacy
 
 The privacy page explains what account data Manoa Notes Exchange keeps, that study materials are shared as links rather than uploaded files, and what saved courses, bookmarks and instructor notes store.
 
-![Privacy page](doc/m2-privacy.png)
+![Privacy page](doc/m3-privacy.png)
 
 ## Developer Guide
 
@@ -166,6 +176,13 @@ You'll need Node.js (v20 or later), Git, and PostgreSQL running locally.
    npm run dev
    ```
 
+**After pulling changes from main,** update your local database and Prisma's generated code before running the app. If someone added a migration, skipping the second command makes the build fail with unknown fields:
+
+```bash
+npx prisma migrate dev
+npx prisma generate
+```
+
 ### Modifying the System
 
 Each change starts from a GitHub issue and is done on a branch named after it (for example `issue-48`). Before merging into main, run the checks that CI also runs:
@@ -187,6 +204,12 @@ Our current project has been voluntarily tested by multiple users outside of ICS
 - **Uploading:** Clarify that shared links must lead to publicly accessible materials. Emphasize this requirement near the link field (highlight in red). Additionally, provide the warning when the description limit is reached once user types over the threshold.
 - **Search Courses:** Use “All Departments” as the default filter when the user gets to this page, and sort departments alphabetically. Within each department, sort courses by course number. Add a rating filter for results (1-5 stars).
 - **Admin:** Allow admins to remove instructors or revoke instructor access, and support removal of any course. Fix course and semester tracking so it reports the correct number of materials. Add a delete confirmation dialog that warns admins before removing a course.
+
+**Where things stand on this feedback (December 12, 2026):**
+
+- **Done:** Search Courses opens on all departments, and courses can be sorted by course code or by rating (highest, lowest, most ratings).
+- **Done:** Admins can delete a course that has no materials and an instructor who teaches no semesters, each after a confirmation step, and the course list shows how many materials each course has.
+- **Not yet:** revoking instructor access, and a rating filter (sorting by rating is available). The other suggestions are on our list for future work.
 
 ## Team
 
