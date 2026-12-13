@@ -93,7 +93,7 @@ Each course has its own page listing its shared study materials. Students can fi
 
 ### Upload Course Material
 
-Signed-in students share a link to their notes, study guides, practice problems or cheat sheets, tagged by course, semester and instructor. The menus only offer classes that exist, and links must be https and come from Google Drive, Google Docs or GitHub. Look-alike addresses are refused, and the server checks again before saving. If an instructor isn't listed yet for that course and semester, students can add them by name.
+Signed-in students share a link to their notes, study guides, practice problems or cheat sheets, tagged by course, semester and instructor. The menus only offer classes that exist, and links must be https and come from Google Drive, Google Docs, Slides or Sheets, or GitHub. Look-alike addresses are refused, and the server checks again before saving. If an instructor isn't listed yet for that course and semester, students can add them by name.
 
 ![Upload Course Material page](doc/m3-upload.png)
 
@@ -117,7 +117,7 @@ Only accounts with the admin role can open this page. It has three tabs.
 
 ![Admin Reports tab](doc/m3-admin-reports.png)
 
-**Courses and semesters** is where admins add a course and add a semester offering (a course, an instructor and a semester), including a new instructor. Courses and instructors can be renamed to fix a typo. A course with no materials, or an instructor who teaches no semesters, can be deleted, after a confirmation step.
+**Courses and semesters** is where admins add a course and add a semester offering (a course, an instructor and a semester), including a new instructor. Each course shows how many materials it has, matching its course page, with any an admin removed counted separately. Courses and instructors can be renamed to fix a typo. A course with no materials, or an instructor who teaches no semesters, can be deleted, after a confirmation step.
 
 ![Admin Courses and semesters tab](doc/m3-admin-courses.png)
 
@@ -127,7 +127,7 @@ Only accounts with the admin role can open this page. It has three tabs.
 
 ### Privacy
 
-The privacy page explains what account data Manoa Notes Exchange keeps, that study materials are shared as links rather than uploaded files, and what saved courses, bookmarks and instructor notes store.
+The privacy page explains what account data Manoa Notes Exchange keeps, that study materials are shared as links rather than uploaded files, and what saved courses, bookmarks, ratings, reports, instructor requests and instructor notes store.
 
 ![Privacy page](doc/m3-privacy.png)
 
